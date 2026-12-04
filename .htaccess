@@ -1,0 +1,19 @@
+# Shared hosting front-controller: serve the app from /public while keeping
+# application code, database schema, scripts, and tests out of the web root.
+Options -Indexes
+RewriteEngine On
+
+# Never expose environment files or Git metadata.
+<FilesMatch "^\.env(?:\..*)?$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.git">
+    Require all denied
+</FilesMatch>
+
+# Keep non-public project directories inaccessible over HTTP.
+RewriteRule ^(?:app|database|scripts|tests)(?:/|$) - [F,L,NC]
+RewriteRule ^\.git(?:/|$) - [F,L,NC]
+
+# Route public URLs through the actual document folder.
+RewriteRule ^(.*)$ public/$1 [L]
