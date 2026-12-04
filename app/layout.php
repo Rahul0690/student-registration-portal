@@ -30,7 +30,7 @@ function page_start(string $title): void {
 function page_end(): void {
 ?>
 </main>
-<footer class="footer"><span>Online Student Registration Portal</span><span>Academic prototype · Protect personal information</span></footer>
+<footer class="footer"><span>Online Student Registration Portal</span><span>Academic prototype · Protect personal information</span><span>Created by <strong>Rahul Singh</strong></span></footer>
 </body>
 </html>
 <?php } ?>
